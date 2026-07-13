@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment variables (passwords, keys - NEVER commit these)
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+logs/
+
+# Scratch / test files
+b.js
+mongo.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code assistant file
+CLAUDE.md
