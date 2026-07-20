@@ -1,0 +1,121 @@
+<style>
+  .page { padding: 40px 16px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  .page-head { margin-bottom: 28px; text-align: center; }
+  .page-head h1 { font-size: 28px; margin: 0 0 6px; }
+  .page-head p { color: var(--muted); margin: 0; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+    box-shadow: 0 4px 14px rgba(30, 41, 59, .05);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(30, 41, 59, .12);
+  }
+
+  .card-image {
+    position: relative;
+    height: 160px;
+    background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-image .placeholder {
+    font-size: 36px;
+    color: #94a3b8;
+  }
+
+  .card-body { padding: 14px 16px 18px; }
+
+  .card-body h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .price {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 64px 16px;
+    color: var(--muted);
+  }
+
+  .empty .icon { font-size: 48px; margin-bottom: 12px; }
+  .empty h2 { color: var(--text); margin: 0 0 8px; }
+</style>
+
+<div class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>המוצרים שלנו</h1>
+      <p>{{#if data.length}}{{data.length}} מוצרים זמינים{{else}}עדיין אין מוצרים להצגה{{/if}}</p>
+    </div>
+
+    {{#if data.length}}
+      <div class="grid">
+        {{#each data}}
+          <a class="card" href="/product/{{this.pid}}">
+            <div class="card-image">
+              {{#if this.picname}}
+                <img
+                  src="/images/{{this.picname}}"
+                  alt="{{this.pname}}"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="placeholder" style="display:none;">🖼️</div>
+              {{else}}
+                <div class="placeholder">🖼️</div>
+              {{/if}}
+            </div>
+            <div class="card-body">
+              <h3>{{this.pname}}</h3>
+              <div class="price">{{this.price}} ₪</div>
+            </div>
+          </a>
+        {{/each}}
+      </div>
+    {{else}}
+      <div class="empty">
+        <div class="icon">🛒</div>
+        <h2>אין מוצרים להצגה כרגע</h2>
+        <p>מוצרים חדשים יופיעו כאן ברגע שיתווספו למערכת.</p>
+      </div>
+    {{/if}}
+  </div>
+</div>

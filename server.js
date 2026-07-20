@@ -8,8 +8,9 @@ const http = require('http');
 // מייבא את קובץ app.js שמכיל את כל הגדרות Express (routes, middleware, חיבור לDB)
 const app = require('./app');
 
-// הפורט שעליו השרת יקשיב - 5053
-const port = 5053;
+// הפורט שעליו השרת יקשיב - Render (או כל שרת אחסון) מספק פורט דינמי ב-process.env.PORT
+// אם אין כזה (למשל בפיתוח מקומי), נופלים חזרה ל-5053
+const port = process.env.PORT || 5053;
 
 // יוצר שרת HTTP ומעביר אליו את אפליקציית Express
 // הפרדה בין http.createServer לבין app מאפשרת גמישות (למשל הוספת WebSockets בעתיד)

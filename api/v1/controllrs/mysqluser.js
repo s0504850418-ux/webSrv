@@ -9,7 +9,7 @@ const jwt = require('jsonwebtoken');
 
 module.exports = {
 
-    // GET /user - מחזיר את כל המשתמשים מ-MySQL
+    
     getAll: (req, res) => {
         // שאילתת SQL פשוטה שמושכת הכל מטבלת t_user
         const sql = 'SELECT * FROM t_user';
@@ -27,7 +27,6 @@ module.exports = {
             }
         });
     },
-    // GET /user/:uid - מחזיר משתמש לפי uid
     getById: (req, res) => {
         // שולף uid מהURL
         const uid = req.params.uid;
@@ -46,11 +45,9 @@ module.exports = {
             }
         });
     },
-    // DELETE /user/:uid - מוחק משתמש לפי uid
     delete: (req, res) => {
         const uid = req.params.uid;
 
-        // DELETE FROM מוחק שורות שמתאימות לתנאי WHERE
         const sql = `DELETE FROM t_user WHERE uid=${uid}`;
 
         mysqlDb.query(sql, (err, results, feilds) => {
@@ -64,27 +61,18 @@ module.exports = {
             }
         });
     },
-    // PUT /user/:uid - מעדכן שדות של משתמש
     update: (req, res) => {
         const uid = req.params.uid;
-
-        // בונה שאילתת UPDATE דינמית לפי מה שהגיע ב-body
         let sql = 'update t_user set ';
         let data = req.body;
-
-        // Object.keys מחזיר מערך של שמות השדות מה-body
-        // לדוגמה: { fullname: "יוסי", email: "x@x.com" } → ["fullname", "email"]
         let arr = Object.keys(data);
 
-        // עובר על כל שדה ומוסיף אותו לשאילתה בפורמט: שדה='ערך',
         for (let i = 0; i < arr.length; i++) {
             sql += `${arr[i]}='${data[arr[i]]}',`;
         }
 
-        // מסיר את הפסיק האחרון שנוסף בטעות בלולאה
         sql = sql.substring(0, sql.length - 1);
 
-        // מוסיף את תנאי ה-WHERE כדי לעדכן רק את המשתמש הנכון
         sql += ' where uid=' + uid;
 
         mysqlDb.query(sql, (err, results, feilds) => {
@@ -98,7 +86,6 @@ module.exports = {
             }
         });
     },
-    // POST /user - מוסיף משתמש חדש עם הצפנת סיסמה
     add: (req, res) => {
         let data = req.body;
         let arr = Object.keys(data); // שמות כל השדות שהגיעו
@@ -157,7 +144,6 @@ module.exports = {
             });
         });
     },
-    // POST /user/login - כניסה למערכת
     login: (req, res) => {
         let data = req.body;
 

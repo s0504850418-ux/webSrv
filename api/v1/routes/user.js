@@ -7,6 +7,9 @@ const userController = require('../controllrs/user');
 // מייבא את middleware האוטנטיקציה - בודק שיש JWT תקין בבקשה
 const auth = require('../middlewares/auth');
 
+router.get('/loginPage', userController.loginPage);
+
+
 // GET /user - מחזיר את כל המשתמשים (ללא הגנה - כל אחד יכול לגשת)
 router.get('/', userController.getAll);
 
@@ -27,5 +30,7 @@ router.put('/:uid', auth, userController.update);
 // POST /user/login - כניסה למערכת, מחזיר JWT token
 // שים לב: אין auth כאן - הנתיב הזה פתוח לכולם, כי זה איפה מקבלים את הטוקן
 router.post('/login', userController.login);
+
+
 
 module.exports = router;

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{#if title}}{{title}} | {{/if}}דף הבית</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --bg-from: #eef2ff;
+        --bg-to: #f4f6fb;
+        --card-bg: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', 'Rubik', Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg-to);
+      }
+
+      a { color: inherit; }
+    </style>
+</head>
+<body>
+    {{> header}}
+
+    {{{body}}}
+
+    {{> footer}}
+</body>
+</html>

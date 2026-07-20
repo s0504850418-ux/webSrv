@@ -12,7 +12,14 @@ const morgan = require('morgan');
 const session = require('express-session');
 const cors=require('cors');
 const mongoStore = require('connect-mongo').default;
+const hbs=require('express-handlebars');//חיבור לספרייה 
 
+app.use(express.static('public'));
+app.engine('handlebars',hbs.engine({}));
+app.set('view engine','handlebars');
+app.set('views','./views');
+app.set('layouts','./layouts');
+app.set('partials','./views/partials');
 
 
 // בונה את כתובת החיבור ל-MongoDB Atlas מתוך משתני הסביבה

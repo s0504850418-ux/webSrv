@@ -1,0 +1,75 @@
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-dark);
+  }
+
+  .brand .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  }
+
+  .site-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+    margin-inline-start: 20px;
+  }
+
+  .site-nav a:hover { color: var(--primary-dark); }
+
+  .btn-login {
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-inline-start: 20px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+
+  .btn-login:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, .3);
+  }
+</style>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/product"><span class="dot"></span> דף הבית</a>
+    <nav class="site-nav">
+      <a href="/product">מוצרים</a>
+      <a href="/user/loginPage" class="btn-login">התחברות</a>
+    </nav>
+  </div>
+</header>

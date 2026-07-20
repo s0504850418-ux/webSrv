@@ -9,7 +9,6 @@ const jwt = require('jsonwebtoken');
 
 module.exports = {
 
-    // GET /user - מחזיר את כל המשתמשים מ-MongoDB
     getAll: async (req, res) => {
         try {
             // find() בלי פרמטרים = תחזיר הכל
@@ -21,7 +20,6 @@ module.exports = {
             res.status(500).json(err);
         }
     },
-    // GET /user/:uid - מחזיר משתמש לפי uid
     getById: async (req, res) => {
         try {
             // שולף את ה-uid מהURL
@@ -35,7 +33,6 @@ module.exports = {
             res.status(500).json(err);
         }
     },
-    // DELETE /user/:uid - מוחק משתמש (מוגן ב-JWT)
     delete: async (req, res) => {
         try {
             const uid = req.params.uid;
@@ -125,10 +122,12 @@ module.exports = {
         const token = jwt.sign({uid: user.uid, email: user.email}, process.env.PRIVATE_KEY, { expiresIn: '1h' });
         return res.status(200).json({ status: true, error: null, data: data, token });
 
+    },
+
+    loginPage: async (req, res) => {
+
+        return res.render("partials/login", { layouts: "main" })
     }
-
-
-
 
 
 
